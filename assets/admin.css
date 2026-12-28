@@ -1,0 +1,2332 @@
+/* Symelo Backups and Migration admin */
+
+.symelo-wrap {
+	--symelo-accent: #6d28d9;
+	--symelo-accent-hover: #5b21b6;
+	--symelo-accent-soft: #f4f0ff;
+	--symelo-text: #1e1e1e;
+	--symelo-muted: #646970;
+	--symelo-border: #e2e4e7;
+	--symelo-radius: 10px;
+	--symelo-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+	--symelo-ok: #15803d;
+	--symelo-ok-soft: #e8f6ed;
+	--symelo-bad: #b42318;
+	--symelo-bad-soft: #fdecea;
+	--symelo-warn: #8a5300;
+	--symelo-warn-soft: #fcf3e6;
+
+	/* WordPress 7 fills checked checkboxes with the admin theme colour. */
+	--wp-admin-theme-color: var(--symelo-accent);
+	--wp-admin-theme-color-darker-10: var(--symelo-accent-hover);
+	--wp-admin-theme-color-darker-20: var(--symelo-accent-hover);
+	max-width: 1180px;
+}
+
+.symelo-wrap a {
+	color: var(--symelo-accent);
+}
+
+.symelo-wrap a:hover,
+.symelo-wrap a:focus {
+	color: var(--symelo-accent-hover);
+}
+
+.symelo-block {
+	display: block;
+}
+
+/* WordPress gives .button and other elements a display value that would
+   otherwise beat the hidden attribute. */
+.symelo-wrap [hidden] {
+	display: none !important;
+}
+
+.symelo-js .symelo-field.is-hidden,
+.symelo-js [data-show-if].is-hidden {
+	display: none;
+}
+
+.symelo-js-only {
+	display: none;
+}
+
+.symelo-js .symelo-js-only {
+	display: block;
+}
+
+/* Header */
+
+.symelo-wrap h1.symelo-brand {
+	align-items: center;
+	display: flex;
+	font-size: 20px;
+	font-weight: 600;
+	gap: 10px;
+	margin: 18px 0 14px;
+	padding: 0;
+}
+
+.symelo-logo {
+	align-items: center;
+	background: linear-gradient(135deg, #7c3aed, #4f46e5);
+	border-radius: 8px;
+	box-shadow: 0 1px 2px rgba(79, 70, 229, 0.35);
+	color: #fff;
+	display: inline-flex;
+	flex: none;
+	font-size: 16px;
+	font-weight: 700;
+	height: 30px;
+	justify-content: center;
+	width: 30px;
+}
+
+.symelo-brand__version {
+	background: #fff;
+	border: 1px solid var(--symelo-border);
+	border-radius: 999px;
+	color: var(--symelo-muted);
+	font-size: 11px;
+	font-weight: 500;
+	padding: 1px 8px;
+}
+
+/* Tabs: underline style */
+
+.symelo-wrap .symelo-tabs {
+	border-bottom: 1px solid var(--symelo-border);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	margin: 0 0 20px;
+	padding: 0;
+}
+
+.symelo-wrap .symelo-tabs::after {
+	display: none;
+}
+
+.symelo-wrap .symelo-tabs .nav-tab {
+	background: none;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	color: var(--symelo-muted);
+	float: none;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+	margin: 0 0 -1px;
+	padding: 10px 12px;
+	transition: color 0.12s, border-color 0.12s;
+}
+
+.symelo-wrap .symelo-tabs .nav-tab:hover {
+	background: none;
+	border-bottom-color: #c3c4c7;
+	color: var(--symelo-text);
+}
+
+.symelo-wrap .symelo-tabs .nav-tab:focus {
+	box-shadow: inset 0 0 0 2px var(--symelo-accent);
+	outline: none;
+}
+
+.symelo-wrap .symelo-tabs .nav-tab-active,
+.symelo-wrap .symelo-tabs .nav-tab-active:hover {
+	background: none;
+	border-bottom-color: var(--symelo-accent);
+	color: var(--symelo-accent);
+}
+
+.symelo-wrap .symelo-tabs .symelo-tab-support {
+	margin-left: auto;
+}
+
+.symelo-panel[hidden] {
+	display: none;
+}
+
+/* Cards */
+
+.symelo-card {
+	background: #fff;
+	border: 1px solid var(--symelo-border);
+	border-radius: var(--symelo-radius);
+	box-shadow: var(--symelo-shadow);
+	margin: 0 0 16px;
+	padding: 20px 24px;
+}
+
+.symelo-card[hidden] {
+	display: none;
+}
+
+.symelo-card h2,
+.symelo-card h3 {
+	color: var(--symelo-text);
+	font-size: 15px;
+	font-weight: 600;
+	margin: 0 0 8px;
+}
+
+.symelo-card h3 {
+	font-size: 14px;
+	margin-top: 20px;
+}
+
+.symelo-card h2 + h3,
+.symelo-card > h3:first-child,
+.symelo-card__head h3 {
+	margin-top: 0;
+}
+
+.symelo-card > .description:first-of-type {
+	margin-top: 0;
+}
+
+.symelo-card .form-table {
+	margin-top: 4px;
+}
+
+.symelo-card .form-table th {
+	font-weight: 500;
+	padding: 16px 10px 16px 0;
+	width: 210px;
+}
+
+.symelo-card .form-table td {
+	padding: 12px 10px;
+}
+
+.symelo-card__head {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	justify-content: space-between;
+	margin: 0 0 12px;
+}
+
+.symelo-card__head h2,
+.symelo-card__head h3 {
+	margin: 0;
+}
+
+.symelo-intro h2 {
+	font-size: 18px;
+	margin: 4px 0;
+}
+
+.symelo-intro p {
+	color: var(--symelo-muted);
+	margin: 0 0 16px;
+	max-width: 820px;
+}
+
+.symelo-section-title {
+	font-size: 18px;
+	margin: 28px 0 12px;
+}
+
+.symelo-empty {
+	color: var(--symelo-muted);
+	margin: 4px 0 12px;
+}
+
+.symelo-columns {
+	display: grid;
+	gap: 0 24px;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.symelo-columns--wide {
+	gap: 0 16px;
+}
+
+.symelo-columns--wide > .symelo-card,
+.symelo-columns--wide > div > .symelo-card {
+	box-sizing: border-box;
+	height: calc(100% - 16px);
+}
+
+.symelo-columns--wide > div {
+	min-width: 0;
+}
+
+/* Status summary */
+
+.symelo-summary {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	justify-content: space-between;
+}
+
+.symelo-summary p {
+	margin: 0;
+}
+
+.symelo-summary__text {
+	display: flex;
+	flex: 1 1 420px;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.symelo-summary__text .description {
+	margin-left: 20px;
+}
+
+.symelo-summary__status {
+	align-items: center;
+	display: flex;
+	font-size: 14px;
+	gap: 10px;
+}
+
+.symelo-summary__status::before {
+	background: #c3c4c7;
+	border-radius: 50%;
+	content: "";
+	flex: none;
+	height: 10px;
+	width: 10px;
+}
+
+.symelo-summary--ok .symelo-summary__status::before {
+	background: var(--symelo-ok);
+	box-shadow: 0 0 0 4px var(--symelo-ok-soft);
+}
+
+.symelo-summary--warn .symelo-summary__status::before {
+	background: #dba617;
+	box-shadow: 0 0 0 4px var(--symelo-warn-soft);
+}
+
+/* Stats */
+
+.symelo-stats {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	margin-bottom: 16px;
+}
+
+.symelo-stat {
+	background: #fff;
+	border: 1px solid var(--symelo-border);
+	border-radius: var(--symelo-radius);
+	box-shadow: var(--symelo-shadow);
+	padding: 14px 18px;
+}
+
+.symelo-stat__value {
+	color: var(--symelo-text);
+	display: block;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.symelo-stat__label {
+	color: var(--symelo-muted);
+	font-size: 12px;
+}
+
+/* Form controls */
+
+.symelo-wrap input[type="text"],
+.symelo-wrap input[type="email"],
+.symelo-wrap input[type="password"],
+.symelo-wrap input[type="number"],
+.symelo-wrap input[type="url"],
+.symelo-wrap input[type="time"],
+.symelo-wrap input[type="search"],
+.symelo-wrap select,
+.symelo-wrap textarea {
+	border-color: #c3c4c7;
+	border-radius: 6px;
+	max-width: 100%;
+}
+
+.symelo-wrap input[type="text"]:focus,
+.symelo-wrap input[type="email"]:focus,
+.symelo-wrap input[type="password"]:focus,
+.symelo-wrap input[type="number"]:focus,
+.symelo-wrap input[type="url"]:focus,
+.symelo-wrap input[type="time"]:focus,
+.symelo-wrap input[type="search"]:focus,
+.symelo-wrap select:focus,
+.symelo-wrap textarea:focus {
+	border-color: var(--symelo-accent);
+	box-shadow: 0 0 0 1px var(--symelo-accent);
+}
+
+.symelo-wrap input[type="checkbox"]:focus,
+.symelo-wrap input[type="radio"]:focus {
+	border-color: var(--symelo-accent);
+	box-shadow: 0 0 0 1px var(--symelo-accent);
+}
+
+.symelo-wrap input[type="radio"]:checked::before {
+	background-color: var(--symelo-accent);
+}
+
+.symelo-wrap input[readonly] {
+	background: #f6f7f7;
+}
+
+.symelo-fieldset {
+	border: 0;
+	margin: 0 0 16px;
+	min-width: 0;
+	padding: 0;
+}
+
+.symelo-fieldset legend {
+	color: var(--symelo-text);
+	font-size: 13px;
+	font-weight: 600;
+	margin: 0 0 8px;
+	padding: 0;
+}
+
+.symelo-field-line {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+}
+
+.symelo-field-line label {
+	font-weight: 600;
+	min-width: 140px;
+}
+
+.symelo-required {
+	color: var(--symelo-bad);
+}
+
+.symelo-inline-error {
+	color: var(--symelo-bad);
+	margin: 6px 0 0;
+}
+
+.symelo-inline-error[hidden] {
+	display: none;
+}
+
+/* Buttons */
+
+.symelo-wrap .button-primary {
+	background: var(--symelo-accent);
+	border-color: var(--symelo-accent);
+	border-radius: 6px;
+}
+
+.symelo-wrap .button-primary:hover,
+.symelo-wrap .button-primary:focus {
+	background: var(--symelo-accent-hover);
+	border-color: var(--symelo-accent-hover);
+}
+
+.symelo-wrap .button-primary:focus {
+	box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--symelo-accent);
+}
+
+.symelo-wrap .button:not(.button-primary):not(.symelo-button-danger):not(.delete) {
+	border-color: var(--symelo-accent);
+	border-radius: 6px;
+	color: var(--symelo-accent);
+}
+
+.symelo-wrap .button:not(.button-primary):not(.symelo-button-danger):not(.delete):hover {
+	background: var(--symelo-accent-soft);
+	border-color: var(--symelo-accent-hover);
+	color: var(--symelo-accent-hover);
+}
+
+.symelo-wrap .button:not(.button-primary):focus {
+	box-shadow: 0 0 0 1px var(--symelo-accent);
+}
+
+.symelo-wrap .button[disabled],
+.symelo-wrap .button:disabled {
+	opacity: 0.6;
+}
+
+.symelo-wrap .button-link {
+	color: var(--symelo-accent);
+	text-decoration: none;
+}
+
+.symelo-wrap .button-link:hover {
+	color: var(--symelo-accent-hover);
+	text-decoration: underline;
+}
+
+.symelo-wrap .symelo-link-danger,
+.symelo-wrap .button-link.symelo-link-danger {
+	color: var(--symelo-bad);
+}
+
+.symelo-wrap .button.symelo-button-danger {
+	border-color: var(--symelo-bad);
+	border-radius: 6px;
+	color: var(--symelo-bad);
+}
+
+.symelo-wrap .button.symelo-button-danger:hover {
+	background: var(--symelo-bad-soft);
+	color: var(--symelo-bad);
+}
+
+.symelo-button-row {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 12px 0;
+}
+
+.symelo-button-row form {
+	margin: 0;
+}
+
+/* Badges */
+
+.symelo-badge {
+	border-radius: 999px;
+	display: inline-block;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+	padding: 1px 9px;
+	white-space: nowrap;
+}
+
+.symelo-badge--ok {
+	background: var(--symelo-ok-soft);
+	color: var(--symelo-ok);
+}
+
+.symelo-badge--bad {
+	background: var(--symelo-bad-soft);
+	color: var(--symelo-bad);
+}
+
+.symelo-badge--warn {
+	background: var(--symelo-warn-soft);
+	color: var(--symelo-warn);
+}
+
+.symelo-badge--info {
+	background: var(--symelo-accent-soft);
+	color: var(--symelo-accent);
+}
+
+.symelo-badge--muted {
+	background: #f0f0f1;
+	color: var(--symelo-muted);
+}
+
+.symelo-lock {
+	color: var(--symelo-muted);
+	font-size: 16px;
+	height: 16px;
+	vertical-align: -2px;
+	width: 16px;
+}
+
+/* Tables and actions */
+
+.symelo-wrap .widefat {
+	border: 1px solid var(--symelo-border);
+	border-radius: var(--symelo-radius);
+	box-shadow: var(--symelo-shadow);
+	overflow: hidden;
+}
+
+.symelo-wrap .widefat.symelo-table--stack {
+	overflow: visible;
+}
+
+.symelo-wrap .widefat thead th,
+.symelo-wrap .widefat thead td {
+	border-bottom-color: var(--symelo-border);
+	color: var(--symelo-muted);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.symelo-wrap .widefat td,
+.symelo-wrap .widefat th {
+	padding-bottom: 12px;
+	padding-top: 12px;
+}
+
+.symelo-card .widefat {
+	box-shadow: none;
+}
+
+.symelo-table {
+	margin-bottom: 16px;
+}
+
+.symelo-table td {
+	vertical-align: middle;
+}
+
+.symelo-actions {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.symelo-actions > * {
+	margin-left: 12px;
+}
+
+.symelo-inline-form {
+	display: inline;
+	margin: 0;
+}
+
+/* Row actions: the main action as a filled button, the others as outlined
+   buttons (red when they delete something), centred in the row and evenly
+   spaced; they wrap onto more lines when the table is narrow. */
+.symelo-wrap .symelo-actions {
+	white-space: normal;
+}
+
+.symelo-wrap .symelo-actions > .symelo-row-actions {
+	margin: 0;
+}
+
+.symelo-row-actions {
+	align-items: center;
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 8px;
+	justify-content: flex-end;
+}
+
+.symelo-row-actions > form,
+.symelo-row-actions > .symelo-inline-form {
+	display: flex;
+	margin: 0;
+}
+
+.symelo-wrap .symelo-row-actions .button {
+	margin: 0;
+	padding: 0 12px;
+	white-space: nowrap;
+}
+
+.symelo-row-actions > a:not(.button) {
+	line-height: 30px;
+	padding: 0 2px;
+}
+
+.symelo-row-actions .symelo-menu {
+	display: block;
+}
+
+.symelo-row-actions .symelo-actions__note {
+	max-width: 260px;
+}
+
+.symelo-wrap .symelo-nowrap {
+	white-space: nowrap;
+}
+
+.symelo-table-note {
+	margin: -4px 0 8px;
+}
+
+.symelo-meta {
+	border-collapse: collapse;
+	margin: 4px 0 12px;
+}
+
+.symelo-meta th {
+	color: var(--symelo-muted);
+	font-weight: 500;
+	padding: 4px 24px 4px 0;
+	text-align: left;
+	vertical-align: top;
+}
+
+.symelo-meta td {
+	padding: 4px 0;
+}
+
+/* Row menus (Download, Delete) */
+
+.symelo-menu {
+	display: inline-block;
+	position: relative;
+	text-align: left;
+	white-space: normal;
+}
+
+.symelo-menu > summary {
+	color: var(--symelo-accent);
+	cursor: pointer;
+	list-style: none;
+}
+
+.symelo-menu > summary::-webkit-details-marker {
+	display: none;
+}
+
+.symelo-menu > summary::after {
+	content: " \25BE";
+	font-size: 10px;
+}
+
+.symelo-menu > summary.symelo-link-danger {
+	color: var(--symelo-bad);
+}
+
+.symelo-menu__panel {
+	background: #fff;
+	border: 1px solid var(--symelo-border);
+	border-radius: var(--symelo-radius);
+	box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+	min-width: 280px;
+	padding: 12px 14px;
+	position: absolute;
+	right: 0;
+	top: calc(100% + 6px);
+	z-index: 20;
+}
+
+.symelo-menu__panel p {
+	margin: 0 0 8px;
+}
+
+.symelo-menu__panel label {
+	margin: 0 0 6px;
+}
+
+/* "Look for backups at destinations" with its site folder field */
+
+.symelo-refresh > summary.button::after {
+	margin-left: 2px;
+}
+
+.symelo-refresh .symelo-menu__panel {
+	max-width: calc(100vw - 64px);
+	width: 360px;
+}
+
+.symelo-refresh .symelo-menu__panel label {
+	display: block;
+}
+
+.symelo-refresh input[type="text"] {
+	box-sizing: border-box;
+	margin: 0 0 4px;
+	width: 100%;
+}
+
+.symelo-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.symelo-actions__note {
+	display: inline-block;
+	max-width: 260px;
+	text-align: left;
+	white-space: normal;
+}
+
+/* Notices with their own form (e.g. "Dismiss") */
+
+.symelo-notice-form {
+	margin: 0;
+}
+
+.symelo-notice-form p {
+	margin-top: 0;
+}
+
+/* Downloads: "Download all" and one button per file */
+
+.symelo-wrap .button .dashicons {
+	font-size: 16px;
+	height: 16px;
+	line-height: 1;
+	margin-top: -2px;
+	vertical-align: middle;
+	width: 16px;
+}
+
+.symelo-downloads > summary.button::after {
+	margin-left: 2px;
+}
+
+.symelo-downloads .symelo-menu__panel {
+	max-width: calc(100vw - 64px);
+	width: 400px;
+}
+
+.symelo-downloads__all {
+	margin: 0 0 4px;
+}
+
+.symelo-wrap .symelo-download-all {
+	align-items: center;
+	box-sizing: border-box;
+	display: flex;
+	gap: 6px;
+	justify-content: center;
+	width: 100%;
+}
+
+.symelo-wrap .symelo-download-all .dashicons {
+	margin-top: 0;
+}
+
+.symelo-download__size {
+	font-variant-numeric: tabular-nums;
+	opacity: 0.85;
+}
+
+.symelo-download__size::before {
+	content: "\00b7";
+	margin-right: 6px;
+}
+
+.symelo-files {
+	list-style: none;
+	margin: 10px 0 8px;
+	padding: 0;
+}
+
+.symelo-files li {
+	margin: 0 0 6px;
+}
+
+.symelo-wrap a.symelo-file {
+	align-items: center;
+	background: #fff;
+	border: 1px solid var(--symelo-border);
+	border-radius: 8px;
+	color: var(--symelo-text);
+	display: flex;
+	gap: 10px;
+	padding: 7px 10px;
+	text-decoration: none;
+}
+
+.symelo-wrap a.symelo-file:hover,
+.symelo-wrap a.symelo-file:focus {
+	background: var(--symelo-accent-soft);
+	border-color: var(--symelo-accent);
+	color: var(--symelo-text);
+}
+
+.symelo-wrap a.symelo-file:focus {
+	box-shadow: 0 0 0 1px var(--symelo-accent);
+	outline: 2px solid transparent;
+}
+
+.symelo-file .dashicons {
+	color: var(--symelo-accent);
+	flex: none;
+}
+
+.symelo-file__text {
+	flex: 1;
+	min-width: 0;
+}
+
+.symelo-file__label {
+	display: block;
+	font-weight: 600;
+}
+
+.symelo-file__name {
+	color: var(--symelo-muted);
+	display: block;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 11px;
+	overflow-wrap: anywhere;
+}
+
+.symelo-file__size {
+	color: var(--symelo-muted);
+	flex: none;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* Migration packages on this server */
+
+.symelo-packages {
+	list-style: none;
+	margin: 0 0 8px;
+	padding: 0;
+}
+
+.symelo-package {
+	border-top: 1px solid var(--symelo-border);
+	margin: 0;
+	padding: 10px 0;
+}
+
+.symelo-package__head {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	justify-content: space-between;
+}
+
+.symelo-package__actions {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.symelo-package__actions .symelo-downloads .symelo-menu__panel {
+	right: 0;
+}
+
+.symelo-package__link .symelo-copy-field {
+	margin-top: 10px;
+}
+
+.symelo-link-note {
+	margin-top: 4px;
+}
+
+/* Choices (checkbox and radio cards) */
+
+.symelo-choices {
+	display: grid;
+	gap: 8px;
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+.symelo-choice {
+	align-items: flex-start;
+	border: 1px solid var(--symelo-border);
+	border-radius: 8px;
+	cursor: pointer;
+	display: flex;
+	gap: 10px;
+	padding: 10px 12px;
+	transition: border-color 0.12s, background-color 0.12s;
+}
+
+.symelo-choice:hover {
+	border-color: #c3c4c7;
+}
+
+.symelo-choice:has(input:checked) {
+	background: var(--symelo-accent-soft);
+	border-color: var(--symelo-accent);
+}
+
+.symelo-choice input {
+	flex: none;
+	margin-top: 2px;
+}
+
+.symelo-choice .description {
+	display: block;
+	font-size: 12px;
+	margin-top: 2px;
+}
+
+.symelo-choice__logo {
+	display: inline-flex;
+	flex: none;
+}
+
+.symelo-choice__logo img,
+.symelo-choice__logo .symelo-monogram {
+	height: 22px;
+	width: 22px;
+}
+
+.symelo-options {
+	display: grid;
+	gap: 10px;
+}
+
+.symelo-options--row {
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.symelo-option {
+	align-items: flex-start;
+	border: 1px solid var(--symelo-border);
+	border-radius: var(--symelo-radius);
+	cursor: pointer;
+	display: flex;
+	gap: 10px;
+	padding: 12px 14px;
+}
+
+.symelo-option:has(input:checked) {
+	background: var(--symelo-accent-soft);
+	border-color: var(--symelo-accent);
+}
+
+.symelo-option input {
+	flex: none;
+	margin-top: 3px;
+}
+
+.symelo-option .description {
+	display: block;
+	margin-top: 2px;
+}
+
+.symelo-check {
+	margin: 0 0 14px;
+}
+
+.symelo-check label {
+	align-items: flex-start;
+	display: inline-flex;
+	font-weight: 500;
+	gap: 8px;
+}
+
+.symelo-check input[type="checkbox"] {
+	margin-top: 2px;
+}
+
+.symelo-check .description {
+	margin: 2px 0 0 26px;
+}
+
+.symelo-check.is-disabled label {
+	color: var(--symelo-muted);
+}
+
+.symelo-unsupported {
+	background: var(--symelo-warn-soft);
+	border-radius: 6px;
+	color: var(--symelo-warn);
+	font-size: 12px;
+	margin: 6px 0 0;
+	padding: 6px 10px;
+}
+
+.symelo-check .symelo-unsupported {
+	display: inline-block;
+	margin-left: 26px;
+}
+
+.symelo-inline-fields {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	margin: 0 0 8px 26px;
+}
+
+.symelo-inline-fields--flush {
+	margin-left: 0;
+}
+
+.symelo-quality {
+	align-items: center;
+	display: flex;
+	gap: 12px;
+	margin: 8px 0;
+	max-width: 520px;
+}
+
+.symelo-quality label {
+	font-weight: 500;
+	min-width: 100px;
+}
+
+.symelo-quality input[type="range"] {
+	accent-color: var(--symelo-accent);
+	flex: 1;
+}
+
+.symelo-quality output {
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+	width: 24px;
+}
+
+.symelo-details summary {
+	cursor: pointer;
+	font-weight: 500;
+	margin: 8px 0;
+}
+
+/* Callouts */
+
+.symelo-callout {
+	background: var(--symelo-accent-soft);
+	border-left: 4px solid var(--symelo-accent);
+	border-radius: 8px;
+	margin: 12px 0;
+	padding: 10px 14px;
+}
+
+.symelo-callout p {
+	margin: 4px 0;
+}
+
+.symelo-callout--warn {
+	background: var(--symelo-warn-soft);
+	border-left-color: #dba617;
+}
+
+.symelo-callout--bad {
+	background: var(--symelo-bad-soft);
+	border-left-color: var(--symelo-bad);
+}
+
+.symelo-card.symelo-callout {
+	border-left-width: 4px;
+}
+
+/* Domain change after a migration */
+
+.symelo-domain h2 {
+	margin-top: 0;
+}
+
+.symelo-domain__intro code,
+.symelo-migrated-notice code {
+	font-size: 12px;
+}
+
+.symelo-domain__steps {
+	counter-reset: symelo-domain;
+	list-style: none;
+	margin: 16px 0 0;
+	padding: 0;
+}
+
+.symelo-domain__step {
+	border-top: 1px solid var(--symelo-border);
+	margin: 0;
+	padding: 14px 0 10px 40px;
+	position: relative;
+}
+
+.symelo-domain__step::before {
+	align-items: center;
+	background: var(--symelo-accent-soft);
+	border-radius: 50%;
+	color: var(--symelo-accent);
+	content: counter(symelo-domain);
+	counter-increment: symelo-domain;
+	display: flex;
+	font-weight: 600;
+	height: 26px;
+	justify-content: center;
+	left: 0;
+	position: absolute;
+	top: 12px;
+	width: 26px;
+}
+
+.symelo-domain__step h3 {
+	font-size: 14px;
+	margin: 3px 0 10px;
+}
+
+.symelo-domain__form {
+	margin: 0 0 8px;
+}
+
+.symelo-domain__form .symelo-field-line input[type="url"] {
+	flex: 1 1 280px;
+	max-width: 420px;
+}
+
+.symelo-domain ul.symelo-steps {
+	list-style: disc;
+}
+
+.symelo-domain__tables {
+	columns: 2 220px;
+	margin: 8px 0;
+	max-width: 640px;
+}
+
+.symelo-domain__tables li {
+	break-inside: avoid;
+	display: flex;
+	gap: 8px;
+	justify-content: space-between;
+	margin: 0 0 4px;
+	max-width: 320px;
+}
+
+.symelo-domain__tables span {
+	font-variant-numeric: tabular-nums;
+}
+
+.symelo-domain__warn {
+	color: var(--symelo-warn);
+}
+
+.symelo-domain__keep {
+	border-top: 1px solid var(--symelo-border);
+	margin-top: 8px;
+	padding-top: 12px;
+}
+
+.symelo-domain__keep form {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+}
+
+/* Copy fields */
+
+.symelo-copy-field {
+	margin: 8px 0;
+}
+
+.symelo-copy-field label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+
+.symelo-copy {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+	margin: 0;
+}
+
+.symelo-copy input {
+	flex: 1;
+	min-width: 0;
+}
+
+.symelo-copy .button {
+	flex: none;
+}
+
+.symelo-redirect-uri {
+	background: var(--symelo-accent-soft);
+	border-radius: 8px;
+	margin: 12px 0;
+	padding: 12px 14px;
+}
+
+/* Job progress */
+
+.symelo-job {
+	border-color: var(--symelo-accent);
+	box-shadow: 0 0 0 1px var(--symelo-accent-soft), var(--symelo-shadow);
+}
+
+.symelo-job__head {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	justify-content: space-between;
+}
+
+.symelo-job__head h2 {
+	margin: 0;
+}
+
+.symelo-job__label {
+	display: flex;
+	font-weight: 600;
+	gap: 10px;
+	margin: 0;
+}
+
+.symelo-job__percent {
+	color: var(--symelo-accent);
+	font-variant-numeric: tabular-nums;
+	min-width: 3.2em;
+}
+
+.symelo-job__text {
+	overflow-wrap: anywhere;
+}
+
+.symelo-job__hint {
+	max-width: 820px;
+}
+
+.symelo-job .symelo-button-row {
+	margin-bottom: 0;
+}
+
+.symelo-job-result {
+	margin: 0 0 16px;
+}
+
+.symelo-wrap .notice.inline {
+	margin: 0 0 16px;
+}
+
+.symelo-progress {
+	background: #f0f0f1;
+	border-radius: 999px;
+	height: 10px;
+	margin: 12px 0 8px;
+	overflow: hidden;
+}
+
+.symelo-progress__bar {
+	background: linear-gradient(90deg, #7c3aed, #4f46e5);
+	border-radius: 999px;
+	display: block;
+	height: 100%;
+	transition: width 0.4s ease;
+}
+
+.symelo-job[data-status="queued"] .symelo-progress__bar {
+	background: #c3c4c7;
+}
+
+/* Domain change: finished, or contact lost (admin.js shows the panels) */
+
+.symelo-job.is-finished {
+	border-color: var(--symelo-ok);
+	box-shadow: 0 0 0 1px var(--symelo-ok-soft), var(--symelo-shadow);
+}
+
+.symelo-job.is-finished .symelo-job__head,
+.symelo-job.is-finished .symelo-progress,
+.symelo-job.is-finished .symelo-job__label,
+.symelo-job.is-finished .symelo-job__hint,
+.symelo-job.is-finished .symelo-job__note,
+.symelo-job.is-finished .symelo-job__problem,
+.symelo-job.is-finished .symelo-domain-lost,
+.symelo-job.is-finished .symelo-job__actions {
+	display: none;
+}
+
+.symelo-domain-done:focus {
+	outline: none;
+}
+
+.symelo-domain-done__title {
+	color: var(--symelo-ok);
+	margin: 0 0 4px;
+}
+
+.symelo-domain-done__lead {
+	font-size: 15px;
+	margin: 0 0 12px;
+}
+
+.symelo-domain-done__lead code {
+	font-size: 14px;
+}
+
+.symelo-domain-done .symelo-button-row,
+.symelo-domain-lost .symelo-button-row {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.symelo-domain-done .description {
+	max-width: 820px;
+}
+
+.symelo-domain-done__config {
+	background: #f6f7f7;
+	border: 1px solid var(--symelo-border);
+	border-radius: 8px;
+	margin: 8px 0 0;
+	max-width: 820px;
+	overflow-x: auto;
+	padding: 10px 12px;
+	white-space: pre;
+}
+
+.symelo-domain-done__config code {
+	background: none;
+	font-size: 12px;
+	margin: 0;
+	padding: 0;
+}
+
+.symelo-domain-lost {
+	background: var(--symelo-warn-soft);
+	border-left: 4px solid #dba617;
+	border-radius: 8px;
+	margin: 12px 0;
+	padding: 4px 14px;
+}
+
+.symelo-domain__log {
+	margin-top: 12px;
+}
+
+.symelo-domain__log summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.symelo-domain__log .symelo-log__text {
+	margin-top: 8px;
+}
+
+/* Log viewer */
+
+.symelo-log__close {
+	text-decoration: none;
+}
+
+.symelo-log__text {
+	background: #1e1e1e;
+	border-radius: 8px;
+	color: #e9e9ea;
+	font-size: 12px;
+	line-height: 1.55;
+	margin: 0;
+	max-height: 420px;
+	overflow: auto;
+	padding: 12px 14px;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.symelo-log__text[hidden] {
+	display: none;
+}
+
+/* Restore and import confirmation */
+
+.symelo-restore {
+	border-color: var(--symelo-accent);
+}
+
+.symelo-restore h2 {
+	font-size: 17px;
+}
+
+/* A downloaded or uploaded package waiting to be imported (top of the Migration tab) */
+
+.symelo-ready {
+	border-color: var(--symelo-accent);
+	border-left-width: 4px;
+}
+
+.symelo-ready h2 {
+	font-size: 17px;
+	margin-top: 0;
+}
+
+.symelo-ready h3 {
+	font-size: 14px;
+	margin: 16px 0 4px;
+}
+
+.symelo-ready .button-hero {
+	font-size: 14px;
+	min-height: 40px;
+	padding: 0 20px;
+}
+
+.symelo-restore .symelo-choices {
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+/* Destination picker */
+
+.symelo-picker {
+	min-width: 0;
+}
+
+.symelo-picker__legend {
+	float: left;
+	font-size: 15px;
+	font-weight: 600;
+	margin: 0 0 14px;
+	padding: 0;
+	width: 100%;
+}
+
+.symelo-picker__grid {
+	clear: both;
+	display: grid;
+	gap: 10px;
+	grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+}
+
+.symelo-picker__hint {
+	margin: 12px 0 0;
+}
+
+.symelo-destination-form.has-type .symelo-picker__hint {
+	display: none;
+}
+
+.symelo-tile {
+	align-items: center;
+	background: #fff;
+	border: 1px solid var(--symelo-border);
+	border-radius: var(--symelo-radius);
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 14px 6px 12px;
+	position: relative;
+	text-align: center;
+	transition: border-color 0.12s, box-shadow 0.12s, background-color 0.12s, transform 0.12s;
+}
+
+.symelo-tile:hover {
+	border-color: #c3c4c7;
+	box-shadow: 0 2px 6px rgba(16, 24, 40, 0.06);
+	transform: translateY(-1px);
+}
+
+.symelo-tile input {
+	opacity: 0;
+	position: absolute;
+}
+
+.symelo-tile:focus-within {
+	outline: 2px solid var(--symelo-accent);
+	outline-offset: 1px;
+}
+
+.symelo-tile.is-selected {
+	background: var(--symelo-accent-soft);
+	border-color: var(--symelo-accent);
+	box-shadow: 0 0 0 1px var(--symelo-accent);
+	transform: none;
+}
+
+.symelo-tile.is-disabled {
+	background: #f6f7f7;
+	cursor: not-allowed;
+	opacity: 0.75;
+	transform: none;
+}
+
+.symelo-tile.is-disabled img,
+.symelo-tile.is-disabled .symelo-monogram {
+	filter: grayscale(1);
+}
+
+.symelo-tile__logo {
+	align-items: center;
+	display: inline-flex;
+	flex: none;
+	height: 32px;
+	justify-content: center;
+	width: 32px;
+}
+
+.symelo-tile__logo img {
+	height: 28px;
+	width: 28px;
+}
+
+.symelo-tile__name {
+	color: var(--symelo-text);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.3;
+}
+
+.symelo-tile__free {
+	max-width: 100%;
+}
+
+.symelo-tile__free .symelo-badge {
+	line-height: 1.35;
+	white-space: normal;
+}
+
+.symelo-tile__why {
+	color: var(--symelo-warn);
+	font-size: 11px;
+	line-height: 1.3;
+}
+
+.symelo-monogram {
+	align-items: center;
+	border-radius: 7px;
+	display: inline-flex;
+	font-size: 10px;
+	font-weight: 700;
+	height: 28px;
+	justify-content: center;
+	letter-spacing: 0.02em;
+	width: 28px;
+}
+
+.symelo-type-head {
+	align-items: flex-start;
+	border-bottom: 1px solid var(--symelo-border);
+	display: flex;
+	gap: 12px;
+	margin: 0 0 8px;
+	padding-bottom: 14px;
+}
+
+.symelo-type-head h2 {
+	margin: 2px 0;
+}
+
+.symelo-type-head .description {
+	margin: 0;
+}
+
+.symelo-js .symelo-type-settings {
+	display: none;
+}
+
+.symelo-js .symelo-type-settings.is-active {
+	display: block;
+}
+
+.symelo-js .symelo-destination-form:not(.has-type) .symelo-after-pick {
+	display: none;
+}
+
+.symelo-dest {
+	align-items: center;
+	display: flex;
+	gap: 12px;
+}
+
+.symelo-dest .symelo-tile__logo {
+	height: 28px;
+	width: 28px;
+}
+
+/* Settings */
+
+.symelo-subnav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	margin: 0 0 16px;
+}
+
+.symelo-subnav a {
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.symelo-settings-section h2 {
+	font-size: 16px;
+	scroll-margin-top: 48px;
+}
+
+.symelo-table-list {
+	background: #f6f7f7;
+	border-radius: 8px;
+	columns: 3 260px;
+	max-height: 320px;
+	overflow: auto;
+	padding: 10px 12px;
+}
+
+.symelo-table-list label {
+	break-inside: avoid;
+	display: block;
+	margin: 0 0 6px;
+}
+
+.symelo-custom-tables {
+	margin-top: 12px;
+}
+
+.symelo-steps {
+	margin: 8px 0 12px 20px;
+}
+
+.symelo-steps li {
+	margin: 0 0 6px;
+}
+
+.symelo-steps--numbered {
+	list-style: decimal;
+}
+
+/* Upload */
+
+.symelo-upload-list {
+	margin: 8px 0;
+}
+
+.symelo-upload-list:empty {
+	display: none;
+}
+
+.symelo-upload {
+	border: 1px solid var(--symelo-border);
+	border-radius: 8px;
+	margin: 0 0 8px;
+	padding: 8px 12px;
+}
+
+.symelo-upload__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	justify-content: space-between;
+}
+
+.symelo-upload__name {
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.symelo-upload__state {
+	color: var(--symelo-muted);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.symelo-upload .symelo-progress {
+	height: 6px;
+	margin: 6px 0 2px;
+}
+
+.symelo-upload[data-status="done"] .symelo-progress__bar {
+	background: var(--symelo-ok);
+}
+
+.symelo-upload[data-status="error"] .symelo-progress__bar,
+.symelo-upload[data-status="paused"] .symelo-progress__bar {
+	background: #c3c4c7;
+}
+
+.symelo-upload__error {
+	font-size: 12px;
+	margin: 4px 0 0;
+}
+
+.symelo-upload-package {
+	background: var(--symelo-ok-soft);
+	border-radius: 8px;
+	margin: 8px 0 0;
+	padding: 10px 12px;
+}
+
+.symelo-upload-package[hidden] {
+	display: none;
+}
+
+.symelo-upload-package.is-partial {
+	background: var(--symelo-warn-soft);
+}
+
+.symelo-upload-package p {
+	margin: 0 0 8px;
+}
+
+.symelo-wrap .is-busy {
+	cursor: progress;
+	opacity: 0.6;
+}
+
+/* Support */
+
+.symelo-support {
+	align-items: start;
+	display: grid;
+	gap: 16px;
+	grid-template-columns: minmax(0, 1fr) 280px;
+}
+
+.symelo-help-links {
+	margin: 0 0 12px;
+}
+
+.symelo-help-links li {
+	margin: 0 0 4px;
+}
+
+.symelo-help-links a::after {
+	content: " \2192";
+}
+
+.symelo-system-info {
+	background: #f6f7f7;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.symelo-about__brand {
+	align-items: center;
+	display: flex;
+	font-size: 15px;
+	font-weight: 600;
+	gap: 8px;
+	margin-top: 0;
+}
+
+.symelo-about__brand .symelo-logo {
+	font-size: 13px;
+	height: 24px;
+	width: 24px;
+}
+
+.symelo-about p {
+	color: var(--symelo-muted);
+}
+
+.symelo-about p:last-child {
+	margin-bottom: 0;
+}
+
+.symelo-more ul {
+	margin: 0;
+}
+
+.symelo-more li {
+	margin: 0 0 10px;
+}
+
+.symelo-more li .description {
+	display: block;
+}
+
+/* Smaller screens */
+
+@media (max-width: 960px) {
+	.symelo-row-actions {
+		flex-wrap: wrap;
+	}
+
+	.symelo-support {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 782px) {
+	.symelo-card {
+		padding: 16px;
+	}
+
+	.symelo-wrap .symelo-tabs .symelo-tab-support {
+		margin-left: 0;
+	}
+
+	.symelo-wrap .symelo-tabs .nav-tab {
+		padding: 10px 8px;
+	}
+
+	.symelo-actions {
+		text-align: left;
+		white-space: normal;
+	}
+
+	.symelo-actions > * {
+		margin: 0 12px 6px 0;
+	}
+
+	.symelo-row-actions {
+		justify-content: flex-start;
+	}
+
+	.symelo-row-actions .symelo-menu {
+		margin: 0;
+	}
+
+	.symelo-domain__step {
+		padding-left: 36px;
+	}
+
+	.symelo-card .form-table th {
+		padding-bottom: 0;
+		width: auto;
+	}
+
+	.symelo-summary__text .description {
+		margin-left: 0;
+	}
+
+	.symelo-field-line label {
+		min-width: 0;
+		width: 100%;
+	}
+
+	.symelo-menu {
+		display: block;
+		margin: 0 0 6px;
+	}
+
+	.symelo-menu__panel {
+		box-shadow: none;
+		margin-top: 6px;
+		min-width: 0;
+		position: static;
+	}
+
+	.symelo-downloads .symelo-menu__panel {
+		box-sizing: border-box;
+		max-width: none;
+		width: 100%;
+	}
+
+	/* Tables become stacked cards. */
+	.symelo-table--stack thead {
+		display: none;
+	}
+
+	.symelo-table--stack,
+	.symelo-table--stack tbody,
+	.symelo-table--stack tr,
+	.symelo-table--stack td {
+		display: block;
+		width: 100%;
+	}
+
+	.symelo-table--stack tr {
+		border-bottom: 1px solid var(--symelo-border);
+		box-sizing: border-box;
+		padding: 8px 0;
+	}
+
+	.symelo-wrap .widefat.symelo-table--stack td {
+		box-sizing: border-box;
+		padding: 4px 12px;
+	}
+
+	.symelo-table--stack td[data-label]::before {
+		color: var(--symelo-muted);
+		content: attr(data-label);
+		display: block;
+		font-size: 11px;
+		font-weight: 600;
+		text-transform: uppercase;
+	}
+
+	.symelo-copy {
+		flex-wrap: wrap;
+	}
+
+	.symelo-copy input {
+		flex-basis: 100%;
+	}
+
+	.symelo-picker__grid {
+		grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+	}
+}
+
+/* Destination details */
+
+.symelo-problems {
+	color: var(--symelo-bad);
+	font-size: 12px;
+	list-style: disc;
+	margin: 6px 0 0 18px;
+}
+
+.symelo-notice-list {
+	list-style: disc;
+	margin: -4px 0 10px 20px;
+}
+
+.symelo-clear-secret {
+	color: var(--symelo-muted);
+	display: block;
+	font-size: 12px;
+	margin-top: 6px;
+}
+
+.symelo-fingerprint {
+	overflow-wrap: anywhere;
+}
+
+.symelo-choice.is-disabled {
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+
+/* ==========================================================================
+   Guide tab (user guide inside the plugin)
+   ========================================================================== */
+
+.symelo-wrap .symelo-tabs .symelo-tab-guide {
+	margin-left: auto;
+}
+
+.symelo-wrap .symelo-tabs .symelo-tab-guide + .symelo-tab-support {
+	margin-left: 0;
+}
+
+.symelo-guide {
+	align-items: start;
+	display: grid;
+	gap: 16px;
+	grid-template-columns: 260px minmax(0, 1fr);
+}
+
+.symelo-guide__aside {
+	position: sticky;
+	top: 48px;
+}
+
+.symelo-wrap .symelo-guide__nav {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	max-height: calc(100vh - 64px);
+	padding: 16px 14px;
+}
+
+.symelo-guide__head {
+	align-items: baseline;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 8px;
+	margin: 0 2px 10px;
+}
+
+.symelo-guide__title {
+	color: var(--symelo-text);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.symelo-guide__version {
+	color: var(--symelo-muted);
+	font-size: 12px;
+}
+
+.symelo-guide__find {
+	margin: 0 0 10px;
+}
+
+.symelo-wrap .symelo-guide__find input {
+	width: 100%;
+}
+
+.symelo-guide__none {
+	color: var(--symelo-muted);
+	font-size: 12px;
+	margin: 0 2px 8px;
+}
+
+.symelo-guide__toc {
+	flex: 1 1 auto;
+	margin: 0 -6px;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 0 6px;
+}
+
+.symelo-guide__toc ol {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.symelo-guide__toc ol ol {
+	border-left: 1px solid var(--symelo-border);
+	margin: 2px 0 6px 10px;
+}
+
+.symelo-guide__toc li {
+	margin: 0;
+}
+
+.symelo-wrap .symelo-guide__toc a {
+	border-radius: 6px;
+	color: var(--symelo-text);
+	display: block;
+	font-size: 13px;
+	line-height: 1.35;
+	padding: 5px 8px;
+	text-decoration: none;
+}
+
+.symelo-wrap .symelo-guide__toc ol ol a {
+	border-radius: 0 6px 6px 0;
+	color: var(--symelo-muted);
+	font-size: 12px;
+	padding: 4px 8px 4px 12px;
+}
+
+.symelo-wrap .symelo-guide__toc a:hover {
+	background: #f6f7f7;
+	color: var(--symelo-text);
+}
+
+.symelo-wrap .symelo-guide__toc a:focus {
+	box-shadow: inset 0 0 0 2px var(--symelo-accent);
+	outline: none;
+}
+
+.symelo-wrap .symelo-guide__toc a.is-active {
+	background: var(--symelo-accent-soft);
+	color: var(--symelo-accent);
+	font-weight: 600;
+}
+
+.symelo-wrap .symelo-guide.is-filtering .symelo-guide__toc a.is-context {
+	color: var(--symelo-muted);
+	font-weight: 400;
+}
+
+/* With JavaScript, only the current section's subsections are listed. */
+.symelo-js .symelo-guide__toc ol ol {
+	display: none;
+}
+
+.symelo-js .symelo-guide__toc li.is-open > ol,
+.symelo-js .symelo-guide.is-filtering .symelo-guide__toc ol ol {
+	display: block;
+}
+
+.symelo-wrap .symelo-guide__body {
+	color: var(--symelo-text);
+	font-size: 14px;
+	line-height: 1.65;
+	margin: 0;
+	min-width: 0;
+	padding: 28px 36px 32px;
+}
+
+.symelo-guide__body > p,
+.symelo-guide__body > ul,
+.symelo-guide__body > ol,
+.symelo-guide__body > h2,
+.symelo-guide__body > h3,
+.symelo-guide__body > h4 {
+	max-width: 72ch;
+}
+
+.symelo-guide .symelo-guide__body h2,
+.symelo-guide .symelo-guide__body h3,
+.symelo-guide .symelo-guide__body h4 {
+	color: var(--symelo-text);
+	font-weight: 600;
+	scroll-margin-top: 48px;
+}
+
+.symelo-guide .symelo-guide__body h2 {
+	font-size: 20px;
+	line-height: 1.3;
+	margin: 36px 0 12px;
+}
+
+.symelo-guide .symelo-guide__body h3 {
+	font-size: 16px;
+	line-height: 1.35;
+	margin: 28px 0 8px;
+}
+
+.symelo-guide .symelo-guide__body h4 {
+	font-size: 14px;
+	margin: 20px 0 6px;
+}
+
+.symelo-guide .symelo-guide__body hr + h2,
+.symelo-guide .symelo-guide__body > :first-child {
+	margin-top: 0;
+}
+
+.symelo-guide__body [tabindex="-1"]:focus {
+	outline: none;
+}
+
+.symelo-guide__body hr {
+	border: 0;
+	border-top: 1px solid var(--symelo-border);
+	margin: 32px 0;
+}
+
+.symelo-guide__body p {
+	font-size: 14px;
+	line-height: 1.65;
+	margin: 0 0 12px;
+}
+
+.symelo-guide__body ul,
+.symelo-guide__body ol {
+	margin: 0 0 14px;
+	padding-left: 1.6em;
+}
+
+.symelo-guide__body ul {
+	list-style: disc;
+}
+
+.symelo-guide__body ul ul {
+	list-style: circle;
+}
+
+.symelo-guide__body ol {
+	list-style: decimal;
+}
+
+.symelo-guide__body li {
+	margin: 0 0 6px;
+}
+
+.symelo-guide__body li::marker {
+	color: var(--symelo-muted);
+}
+
+.symelo-guide__body li > ul,
+.symelo-guide__body li > ol {
+	margin: 6px 0 0;
+}
+
+.symelo-guide__body li > p {
+	margin: 0 0 8px;
+}
+
+.symelo-guide__body code {
+	background: #f0f0f1;
+	border-radius: 4px;
+	font-size: 0.88em;
+	margin: 0;
+	overflow-wrap: break-word;
+	padding: 2px 5px;
+}
+
+.symelo-guide__body pre {
+	background: #f6f7f7;
+	border: 1px solid var(--symelo-border);
+	border-radius: 8px;
+	font-size: 12px;
+	line-height: 1.6;
+	margin: 0 0 16px;
+	overflow-x: auto;
+	padding: 12px 14px;
+	tab-size: 4;
+	white-space: pre;
+}
+
+.symelo-guide__body li > pre {
+	margin: 8px 0;
+}
+
+.symelo-guide__body pre[data-lang]::before {
+	color: var(--symelo-muted);
+	content: attr(data-lang);
+	display: block;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	margin-bottom: 6px;
+	text-transform: uppercase;
+}
+
+.symelo-guide__body pre code {
+	background: none;
+	font-size: inherit;
+	overflow-wrap: normal;
+	padding: 0;
+}
+
+.symelo-guide__table {
+	border: 1px solid var(--symelo-border);
+	border-radius: 8px;
+	margin: 0 0 18px;
+	overflow-x: auto;
+}
+
+.symelo-guide__table:focus {
+	box-shadow: 0 0 0 2px var(--symelo-accent);
+	outline: none;
+}
+
+.symelo-guide__table table {
+	border-collapse: collapse;
+	font-size: 13px;
+	line-height: 1.5;
+	min-width: 560px;
+	width: 100%;
+}
+
+.symelo-guide__table th,
+.symelo-guide__table td {
+	border-bottom: 1px solid var(--symelo-border);
+	padding: 9px 12px;
+	text-align: left;
+	vertical-align: top;
+}
+
+.symelo-guide__table th {
+	background: #f6f7f7;
+	color: var(--symelo-muted);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.symelo-guide__table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.symelo-guide__table .symelo-guide__align-center {
+	text-align: center;
+}
+
+.symelo-guide__table .symelo-guide__align-right {
+	text-align: right;
+}
+
+.symelo-guide__external::after {
+	content: "\00a0\2197";
+}
+
+@media (max-width: 960px) {
+	.symelo-guide {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.symelo-guide__aside {
+		position: static;
+	}
+
+	.symelo-wrap .symelo-guide__nav {
+		max-height: none;
+	}
+
+	.symelo-guide__toc {
+		max-height: 280px;
+	}
+}
+
+@media (max-width: 782px) {
+	.symelo-wrap .symelo-tabs .symelo-tab-guide {
+		margin-left: 0;
+	}
+
+	.symelo-wrap .symelo-guide__body {
+		padding: 20px 16px;
+	}
+
+	.symelo-guide .symelo-guide__body h2,
+	.symelo-guide .symelo-guide__body h3,
+	.symelo-guide .symelo-guide__body h4 {
+		scroll-margin-top: 62px;
+	}
+}
+
+/* End of the Guide tab block. */
