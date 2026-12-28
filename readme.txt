@@ -4,7 +4,7 @@ Tags: backup, restore, migration, clone, cloud backup
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.18
+Stable tag: 1.0.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,9 +58,11 @@ WP-CLI: `wp symelo-backups backup|list|restore|run|schedules|destinations|self-t
 
 New versions, the changelog and the user guide are on the plugin's page: https://symelo.com/wordpress/plugins/symelo-backups-and-migration
 
+New versions come from WordPress.org, through Dashboard → Updates and WordPress's automatic updates, whether you installed the plugin from WordPress.org or from symelo.com.
+
 == External services ==
 
-The plugin works without any external service: every backup is made and kept on your own server first. It connects to an outside service only after you add that service as a destination (Backups → Destinations), and then only to store, list, download and delete your backups there, or to sign in to it. Nothing is sent before you set up a destination, and nothing about your site is sent to Symelo LTD: the plugin has no tracking, statistics or license checks, and only the copy downloaded from symelo.com checks symelo.com for new versions (see Updates and user guide, [Terms](https://symelo.com/terms), [Privacy Policy](https://symelo.com/privacy)). Links to providers' pricing pages and to symelo.com are ordinary links that load nothing until you click them.
+The plugin works without any external service: every backup is made and kept on your own server first. It connects to an outside service only after you add that service as a destination (Backups → Destinations), and then only to store, list, download and delete your backups there, or to sign in to it. Nothing is sent before you set up a destination, and nothing about your site is sent to Symelo LTD: the plugin has no tracking, statistics or license checks. Links to providers' pricing pages and to symelo.com are ordinary links that load nothing until you click them.
 
 What every destination receives: the backup files (encrypted when you turn on encryption), their file names (the backup ID, for example `20261012-191500-full-a1b2c3.files.1.tar.gz`) and a small description of each backup that is never encrypted (`manifest.json`: date, type, components, table names and row counts, file sizes and checksums, and your site's name, address, folder on the server, table prefix and WordPress, PHP and database versions). Backups are stored in a folder named after your site's address (for example `SymeloBackups/example.com/`), and requests to S3-compatible storage, Cloudflare R2, Backblaze B2 and Azure name your site's address in their user agent. A backup contains your whole site, including your database, so choose providers you trust, and turn on encryption if they shouldn't be able to read it.
 
@@ -203,6 +205,9 @@ No. Backups on this server and at your destinations are never deleted automatica
 5. Switch to the final domain after a migration: a dry run, a database backup, then the change.
 
 == Changelog ==
+
+= 1.0.19 =
+* Changed: the plugin is now on WordPress.org, and updates come from there. Copies downloaded from symelo.com switch to WordPress.org's updates with this version; nothing else changes.
 
 = 1.0.18 =
 * Changed: moving a site to a new server now works through WordPress: install WordPress and this plugin there, then import the package with the migration link, by upload or by FTP. The standalone installer.php is gone, and the "installer key" is now called the package key.

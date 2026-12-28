@@ -3,7 +3,7 @@
  * Plugin Name:       Symelo Backups and Migration
  * Plugin URI:        https://symelo.com/wordpress/plugins/symelo-backups-and-migration
  * Description:       Scheduled and manual backups of your files and database to Google Drive, Dropbox, OneDrive, Amazon S3, Backblaze B2, Azure, FTP, SFTP or email. Incremental and encrypted backups, one-click restore, a recovery file for broken sites, and migration to a new domain.
- * Version:           1.0.18
+ * Version:           1.0.19
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Symelo LTD
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SYMELO_BACKUPS_VERSION', '1.0.18' );
+define( 'SYMELO_BACKUPS_VERSION', '1.0.19' );
 define( 'SYMELO_BACKUPS_FILE', __FILE__ );
 define( 'SYMELO_BACKUPS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SYMELO_BACKUPS_URL', plugin_dir_url( __FILE__ ) );

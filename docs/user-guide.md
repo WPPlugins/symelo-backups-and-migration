@@ -1,10 +1,10 @@
 # Symelo Backups and Migration user guide
 
-For Symelo Backups and Migration version 1.0.18.
+For Symelo Backups and Migration version 1.0.19.
 
 This guide explains how to back up your site, keep copies in the cloud, restore a backup (even when the site no longer loads), and move a site to a new domain or server. It covers what every option does and how to fix problems yourself. The last section, "For developers", covers wp-config.php constants, hooks, WP-CLI commands, the REST API and the backup file formats.
 
-New versions, the changelog and the latest copy of this guide are on the plugin's page: [symelo.com/wordpress/plugins/symelo-backups-and-migration](https://symelo.com/wordpress/plugins/symelo-backups-and-migration). The copy downloaded from there offers new versions in **Dashboard → Updates** by itself (from a signed update feed). Need help? Write to office@symelo.com.
+The changelog and the latest copy of this guide are on the plugin's page: [symelo.com/wordpress/plugins/symelo-backups-and-migration](https://symelo.com/wordpress/plugins/symelo-backups-and-migration). New versions come from WordPress.org, through **Dashboard → Updates**. Need help? Write to office@symelo.com.
 
 ## Contents
 
